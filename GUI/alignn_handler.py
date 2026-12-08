@@ -16,8 +16,9 @@ class AlignnGuiHandler:
         self.commands = ['hardcoded'] # make a dict for all possible command inputs
         self.process = None
 
-    def download_db(self):
+    def download_db(self, commands):
         # formulas, field, filename/path
+        # TODO expand commands correctly
         formulas=self.commands[0]
         field=self.commands[0]
         filename=self.commands[0]

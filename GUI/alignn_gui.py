@@ -161,11 +161,11 @@ class GUI_functions():
     def download_db_delegate(self):
         # $formulas $fields $file_name
         handler = self.handler
-        commands = [
-                    self.formula_var.get(),
-                    self.fields_var.get(),
-                    self.filename_var.get(),
-                ]
+        commands = {
+                    'formulas': self.formula_var.get(),
+                    'fields': self.fields_var.get(),
+                    'filename': self.filename_var.get(),
+        }
         handler.download_db(commands)
 
     def define_formulas_input(self):

@@ -31,6 +31,8 @@ class GUI_functions():
         self.define_main_button_frame()
         self.define_text_box()
         self.define_command_selector()
+        self.define_output_directory()
+        self.define_training_property()
 
     def refresh_app(self):
         self.pack_command_selector()
@@ -83,6 +85,9 @@ class GUI_functions():
         self.pack_formulas_input()
         self.pack_fields_input()
         self.pack_filename_input()
+        self.pack_output_directory()
+        self.pack_training_property()
+
 
     def define_main_button_frame(self):
         self.root.main_buttons = tk.Frame(self.root, bg='green')
@@ -95,7 +100,7 @@ class GUI_functions():
         button_frame = self.root.main_buttons
         button_align = 'left'
         handler = self.handler
-        handler.commands = ["hardcoded"]
+        handler.arguments = ["hardcoded"]
         self.root.run_button = tk.Button(self.root, text="Run Selected", command=self.call_handler_command)
         self.root.run_all_button = tk.Button(self.root, text="Run all")
         self.root.help_button = tk.Button(self.root, text="Help") #help="Display information about program and help guide")
@@ -161,12 +166,23 @@ class GUI_functions():
     def download_db_delegate(self):
         # $formulas $fields $file_name
         handler = self.handler
-        commands = {
+        arguments = {
                     'formulas': self.formula_var.get(),
                     'fields': self.fields_var.get(),
                     'filename': self.filename_var.get(),
         }
-        handler.download_db(commands)
+        handler.download_db(arguments)
+
+    def prepare_db_delegate(self):
+        #$pkl_file_name $output_directory_name $training_property
+        handler = self.handler
+        arguments = {
+            'filename': self.filename_var.get(),
+            'output_dir': self.output_dir_var.get(),
+            'training_property': self.training_prop_var.get(),
+        }
+        handler.prepare_db(arguments)
+
 
     def define_formulas_input(self):
         frame = self.root.input_frame
@@ -206,14 +222,46 @@ class GUI_functions():
 
     def pack_filename_input(self):
         frame = self.root.input_frame 
-        if command_list[self.selected_argument] == 1:
+        if command_list[self.selected_argument] in [1, 2]:
             frame.filename_label.pack()
             frame.filename.pack()
         else:
             frame.filename_label.pack_forget()
             frame.filename.pack_forget()
 
-    
+    def define_output_directory(self):
+        frame = self.root.input_frame
+        frame.output_dir_label = tk.Label(frame, text="Output Directory:")
+        self.output_dir_var = tk.StringVar()
+        frame.output_dir = ttk.Entry(frame, textvariable=self.filename_var)
+
+    def pack_output_directory(self):
+        frame = self.root.input_frame
+        if command_list[self.selected_argument] == 2:
+            frame.output_dir_label.pack()
+            frame.output_dir.pack()
+        else:
+            frame.output_dir_label.pack_forget()
+            frame.output_dir.pack_forget()
+
+    def define_training_property(self):
+        frame = self.root.input_frame
+        frame.training_prop_label = tk.Label(frame, text="Training Property:")
+        self.training_prop_var = tk.StringVar()
+        frame.training_prop = ttk.Entry(frame, textvariable=self.training_prop_var)
+
+    def pack_training_property(self):
+        frame = self.root.input_frame
+        if command_list[self.selected_argument] == 2:
+            frame.training_prop_label.pack()
+            frame.training_prop.pack()
+        else:
+            frame.training_prop_label.pack_forget()
+            frame.training_prop.pack_forget()
+
+
+
+
 # ayo fuck oop
 gui = tk.Tk()
 gui.title("Alignn GUI")
